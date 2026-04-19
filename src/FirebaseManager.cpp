@@ -56,3 +56,7 @@ bool FirebaseManager::deleteData(String path) {
 void FirebaseManager::log(String msg) {
     pushData("/logs", msg);
 }
+
+void FirebaseManager::log(int msg) {
+    pushData("/logs", msg);
+}

@@ -24,4 +24,5 @@ public:
     
     // लॉग्स के लिए (PushData एक यूनिक ID के साथ डेटा जोड़ता है)
     static void log(String msg);
+    static void log(int msg);
 };

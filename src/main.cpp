@@ -4,6 +4,9 @@
 #include "OTAManager.h"
 #include "Debug.h"
 #include "FirebaseManager.h"
+#include "Interval.h"
+
+Interval batteryTimer(60000); // Every 60 seconds
 
 void setup()
 {
@@ -26,7 +29,7 @@ void setup()
 void loop()
 {
     WiFiManager::isConnected(); // कनेक्शन चेक करें
-    if (FirebaseManager::isConnected())
+    if (batteryTimer.isReady())
     {
         FirebaseManager::setData("/battry", "10%");
     }
