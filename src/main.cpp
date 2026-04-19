@@ -3,6 +3,7 @@
 #include "WiFiManager.h"
 #include "OTAManager.h"
 #include "Debug.h"
+#include "FirebaseManager.h"
 
 void setup()
 {
@@ -12,12 +13,21 @@ void setup()
     if (WiFiManager::connect())
     {
         // होस्टनेम "Pro-RC-Car" और पासवर्ड "admin123" के साथ OTA शुरू करें
-        Debug::print("Car System Started via OTA");
+        Debug::println("Car System Started via OTA");
         OTAManager::begin();
+        FirebaseManager::begin();
+        if (FirebaseManager::isConnected())
+        {
+            FirebaseManager::setData("/local-ip", WiFiManager::getIP());
+        }
     }
 }
 
 void loop()
 {
     WiFiManager::isConnected(); // कनेक्शन चेक करें
+    if (FirebaseManager::isConnected())
+    {
+        FirebaseManager::setData("/battry", "10%");
+    }
 }

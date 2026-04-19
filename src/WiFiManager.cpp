@@ -31,3 +31,7 @@ bool WiFiManager::isConnected() {
 bool WiFiManager::disConnect() {
     return WiFi.disconnect();
 }
+
+String WiFiManager::getIP(){
+    return WiFi.localIP().toString();
+}

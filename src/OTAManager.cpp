@@ -15,7 +15,7 @@ void OTAManager::begin() {
     });
     
     ArduinoOTA.onEnd([]() {
-        Debug::println("\nOTA Update: Completed!");
+        Debug::println("OTA Update: Completed!");
     });
 
     ArduinoOTA.onError([](ota_error_t error) {
