@@ -4,9 +4,22 @@
 #include "OTAManager.h"
 #include "Debug.h"
 #include "FirebaseManager.h"
-#include "Interval.h"
+#include "TaskManager.h"
 
-Interval batteryInterval(60000); // Every 60 seconds
+// Define your independent functions
+void checkBattery()
+{
+    // Read ADC, etc.
+    Debug::println("Checking Battery...");
+}
+
+void sendTelemetry()
+{
+    if (FirebaseManager::isConnected())
+    {
+        FirebaseManager::setData("/status", millis());
+    }
+}
 
 void setup()
 {
@@ -24,13 +37,14 @@ void setup()
             FirebaseManager::setData("/local-ip", WiFiManager::getIP());
         }
     }
+    // Register tasks once
+    TaskManager::addTask(checkBattery, 5000);   // Run every 5 seconds
+    TaskManager::addTask(sendTelemetry, 10000); // Run every 10 seconds
 }
 
 void loop()
 {
     WiFiManager::isConnected(); // कनेक्शन चेक करें
-    if (batteryInterval.isReady())
-    {
-        FirebaseManager::setData("/battry", "10%");
-    }
+    //  The only line needed for background logic
+    TaskManager::update();
 }
